@@ -1,0 +1,418 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #050a14;
+  --color-navy-900: #0a1426;
+  --color-navy-850: #0e1a30;
+  --color-navy-800: #13223d;
+  --color-navy-700: #1c3154;
+}
+
+@layer base {
+  html {
+    background-color: #050a14;
+    color: #e2e8f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle aviation scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050a14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e3252;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2b4775;
+}
+
+/* Leaflet dark aviation map integration */
+.leaflet-container {
+  background: #040914 !important;
+  font-family: var(--font-sans) !important;
+  outline: none;
+}
+
+.leaflet-control-zoom a {
+  background: rgba(9, 20, 38, 0.92) !important;
+  color: #bae6fd !important;
+  border-color: rgba(56, 189, 248, 0.25) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: rgba(14, 165, 233, 0.22) !important;
+  color: #ffffff !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(4, 9, 20, 0.72) !important;
+  color: #64748b !important;
+  font-size: 10px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #94a3b8 !important;
+}
+
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.route-arc-animated {
+  animation: routeDash 1.4s linear infinite;
+}
+
+@keyframes globeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-globe-orbit {
+  animation: globeSpinSlow 14s linear infinite;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes drawerSlide {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer-slide {
+  animation: drawerSlide 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Anime Pilot Assistant Animations (GPU-composited transform/opacity only) ---- */
+@keyframes pilotFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) scale(1.015);
+  }
+}
+
+@keyframes pilotSway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes pilotBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  46%, 94% {
+    opacity: 0.72;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pilotAuraPulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes pilotWaveBadge {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(18deg);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(14deg);
+  }
+  80% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes pilotTalkingRing {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.24);
+  }
+}
+
+@keyframes pilotPanelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pilotGreetingEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-pilot-float {
+  animation: pilotFloat 3.6s ease-in-out infinite;
+}
+
+.animate-pilot-sway {
+  animation: pilotSway 5.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pilot-blink {
+  animation: pilotBlink 5.8s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.animate-pilot-aura {
+  animation: pilotAuraPulse 3.2s ease-in-out infinite;
+}
+
+.animate-pilot-wave {
+  animation: pilotWaveBadge 2.4s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+.animate-pilot-talk-ring {
+  animation: pilotTalkingRing 1.25s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-pilot-panel {
+  animation: pilotPanelEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pilot-greeting {
+  animation: pilotGreetingEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ---- Instant Aviation Homepage Animations (GPU-composited transform/opacity only) ---- */
+@keyframes homeAircraftGlide {
+  0% {
+    transform: translate3d(-26vw, 18px, 0) rotate(-3deg) scale(0.94);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(4vw, -8px, 0) rotate(-1.5deg) scale(1);
+    opacity: 1;
+  }
+  90% {
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(34vw, -28px, 0) rotate(-2.5deg) scale(1.03);
+    opacity: 0;
+  }
+}
+
+@keyframes homeCloudDriftSlow {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, -4px, 0);
+  }
+}
+
+@keyframes homeCloudDriftReverse {
+  0%, 100% {
+    transform: translate3d(2.5%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2.5%, 5px, 0);
+  }
+}
+
+@keyframes homeNavStrobe {
+  0%, 78%, 100% {
+    opacity: 0.2;
+    transform: scale(0.9);
+  }
+  82%, 86% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+  90% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+}
+
+@keyframes homeEngineGlow {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleX(0.94);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes homeHorizonShimmer {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes homeHeroReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-home-aircraft {
+  animation: homeAircraftGlide 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-home-cloud-a {
+  animation: homeCloudDriftSlow 22s ease-in-out infinite;
+}
+
+.animate-home-cloud-b {
+  animation: homeCloudDriftReverse 26s ease-in-out infinite;
+}
+
+.animate-home-strobe {
+  animation: homeNavStrobe 2.2s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-home-engine-glow {
+  animation: homeEngineGlow 2.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.animate-home-horizon {
+  animation: homeHorizonShimmer 5s ease-in-out infinite;
+}
+
+.animate-home-reveal {
+  animation: homeHeroReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dashboardFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-dashboard-fade {
+  animation: dashboardFade 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-view-enter,
+  .animate-drawer-slide,
+  .route-arc-animated,
+  .animate-globe-orbit,
+  .animate-pilot-float,
+  .animate-pilot-sway,
+  .animate-pilot-blink,
+  .animate-pilot-aura,
+  .animate-pilot-wave,
+  .animate-pilot-talk-ring,
+  .animate-pilot-panel,
+  .animate-pilot-greeting,
+  .animate-home-aircraft,
+  .animate-home-cloud-a,
+  .animate-home-cloud-b,
+  .animate-home-strobe,
+  .animate-home-engine-glow,
+  .animate-home-horizon,
+  .animate-home-reveal,
+  .animate-dashboard-fade {
+    animation: none;
+  }
+}
+

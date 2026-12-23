@@ -1,0 +1,8 @@
+{
+  "name": "Remix SkyNex",
+  "description": "Global aviation platform with Smart Passenger Recovery \u0026 Airline Explorer, interactive 3D aircraft viewer, and coordinated AI recovery assistance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
